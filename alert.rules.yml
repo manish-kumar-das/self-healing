@@ -1,0 +1,26 @@
+groups:
+
+- name: nginx_alerts
+
+  rules:
+
+  - alert: NginxDown
+
+    expr: probe_success == 0
+
+    for: 30s
+
+    labels:
+      severity: critical
+
+    annotations:
+      description: "NGINX is DOWN"
+
+  - alert: HighCPU
+
+    expr: 100-(avg by(instance)(rate(node_cpu_seconds_total{mode="idle"}[1m]))*100) > 90
+
+    for: 1m
+
+    labels:
+      severity: warning

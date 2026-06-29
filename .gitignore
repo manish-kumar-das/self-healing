@@ -1,0 +1,13 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Temporary / Misc
+fddddgdf
+.DS_Store
+*.log
+
+# Ansible
+*.retry

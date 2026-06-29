@@ -1,0 +1,12 @@
+---
+- name: Restart NGINX Container
+  hosts: local
+
+  tasks:
+    - name: Restart nginx container
+      shell: docker start nginx || docker run -d -p 80:80 --name nginx nginx
+      register: output
+
+    - name: Show output
+      debug:
+        var: output.stdout
